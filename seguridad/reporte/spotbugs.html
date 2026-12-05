@@ -1,0 +1,3463 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta charset="UTF-8"/>
+      <title>SpotBugs Report</title>
+      <style type="text/css">
+		.tablerow0 {
+			background: #EEEEEE;
+		}
+
+		.tablerow1 {
+			background: white;
+		}
+
+		.detailrow0 {
+			background: #EEEEEE;
+		}
+
+		.detailrow1 {
+			background: white;
+		}
+
+		.tableheader {
+			background: #b9b9fe;
+			font-size: larger;
+		}
+
+		.tablerow0:hover, .tablerow1:hover {
+			background: #aaffaa;
+		}
+
+		.priority-1 {
+				color: red;
+				font-weight: bold;
+		}
+		.priority-2 {
+				color: orange;
+				font-weight: bold;
+		}
+		.priority-3 {
+				color: green;
+				font-weight: bold;
+		}
+		.priority-4 {
+				color: blue;
+				font-weight: bold;
+		}
+		</style>
+      <script type="text/javascript">
+			function toggleRow(elid) {
+				if (document.getElementById) {
+					element = document.getElementById(elid);
+					if (element) {
+						if (element.style.display == 'none') {
+							element.style.display = 'block';
+							//window.status = 'Toggle on!';
+						} else {
+							element.style.display = 'none';
+							//window.status = 'Toggle off!';
+						}
+					}
+				}
+			}
+		</script>
+   </head>
+   <body>
+      <h1>
+         <a href="https://spotbugs.github.io/">SpotBugs</a> Report</h1>
+      <h2>Project Information</h2>
+      <p>Project: 
+		MotorCorp</p>
+      <p>SpotBugs version: 4.10.5</p>
+      <p>Code analyzed:</p>
+      <ul>
+         <li>/Users/eda/NetBeansProjects/MotorCorp/target/classes</li>
+      </ul>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Metrics</h2>
+      <p>4906 lines of code analyzed,
+	in 69 classes, 
+	in 6 packages.</p>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Metric</th>
+            <th align="right">Total</th>
+            <th align="right">Density*</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>High Priority Warnings</td>
+            <td align="right"/>
+            <td align="right">0.00</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>Medium Priority Warnings</td>
+            <td align="right">125</td>
+            <td align="right">25.48</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>Low Priority Warnings</td>
+            <td align="right">83</td>
+            <td align="right">16.92</td>
+         </tr>
+         <tr class="$totalClass">
+            <td>
+               <b>Total Warnings</b>
+            </td>
+            <td align="right">
+               <b>208</b>
+            </td>
+            <td align="right">
+               <b>42.40</b>
+            </td>
+         </tr>
+      </table>
+      <p>
+         <i>(* Defects per Thousand lines of non-commenting source statements)</i>
+      </p>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Contents</h2>
+      <ul>
+         <li>
+            <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_I18N">Internationalization Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_SECURITY">Security Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+         </li>
+         <li>
+            <a href="#Details">Details</a>
+         </li>
+      </ul>
+      <h1>Summary</h1>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Warning Type</th>
+            <th align="right">Number</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+            </td>
+            <td align="right">1</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_I18N">Internationalization Warnings</a>
+            </td>
+            <td align="right">6</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+            </td>
+            <td align="right">148</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+            </td>
+            <td align="right">2</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_SECURITY">Security Warnings</a>
+            </td>
+            <td align="right">50</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+            </td>
+            <td align="right">1</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <b>Total</b>
+            </td>
+            <td align="right">
+               <b>208</b>
+            </td>
+         </tr>
+      </table>
+      <h1>Warnings</h1>
+      <p>Click on a warning row to see full context information.</p>
+      <h2>
+         <a name="Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e456');">
+            <td>
+               <span class="priority-2">CT</span>
+            </td>
+            <td>Exception thrown in class controlador.ControladorPrincipal at new controlador.ControladorPrincipal(FrmPrincipal, Usuario) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks.</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e456" style="display: none;">
+                  <a href="#CT_CONSTRUCTOR_THROW">Bug type CT_CONSTRUCTOR_THROW (click for details)</a>
+                  <br/>In class controlador.ControladorPrincipal<br/>In method new controlador.ControladorPrincipal(FrmPrincipal, Usuario)<br/>At ControladorPrincipal.java:[line 61]<br/>At ControladorPrincipal.java:[line 61]<br/>Another occurrence at ControladorPrincipal.java:[line 66]<br/>Another occurrence at ControladorPrincipal.java:[line 72]<br/>Another occurrence at ControladorPrincipal.java:[line 78]<br/>Another occurrence at ControladorPrincipal.java:[line 83]<br/>Another occurrence at ControladorPrincipal.java:[line 89]<br/>Another occurrence at ControladorPrincipal.java:[line 94]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_I18N">Internationalization Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e32');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in controlador.ControladorClientes.guardar()</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e32" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class controlador.ControladorClientes<br/>In method controlador.ControladorClientes.guardar()<br/>At ControladorClientes.java:[line 139]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e275');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in controlador.ControladorLogin.registrarAdministrador()</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e275" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method controlador.ControladorLogin.registrarAdministrador()<br/>At ControladorLogin.java:[line 93]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e317');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in controlador.ControladorPos.generarComprobante()</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e317" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class controlador.ControladorPos<br/>In method controlador.ControladorPos.generarComprobante()<br/>At ControladorPos.java:[line 207]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e554');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in controlador.ControladorReportes.exportar()</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e554" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method controlador.ControladorReportes.exportar()<br/>At ControladorReportes.java:[line 105]<br/>Another occurrence at ControladorReportes.java:[line 110]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1422');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in util.Formato.nombre(String)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1422" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class util.Formato<br/>In method util.Formato.nombre(String)<br/>At Formato.java:[line 25]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1434');">
+            <td>
+               <span class="priority-3">Dm</span>
+            </td>
+            <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in util.Formato.placa(String)</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1434" style="display: none;">
+                  <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                  <br/>In class util.Formato<br/>In method util.Formato.placa(String)<br/>At Formato.java:[line 36]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1353');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>modelo.Reporte.columnas() may expose internal representation by returning Reporte.columnas</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1353" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class modelo.Reporte<br/>In method modelo.Reporte.columnas()<br/>Field modelo.Reporte.columnas<br/>At Reporte.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1369');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>modelo.Reporte.filas() may expose internal representation by returning Reporte.filas</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1369" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class modelo.Reporte<br/>In method modelo.Reporte.filas()<br/>Field modelo.Reporte.filas<br/>At Reporte.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1446');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmLogin.getBtnIngresar() may expose internal representation by returning FrmLogin.btnIngresar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1446" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method vista.FrmLogin.getBtnIngresar()<br/>Field vista.FrmLogin.btnIngresar<br/>At FrmLogin.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1462');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmLogin.getBtnRegistrar() may expose internal representation by returning FrmLogin.btnRegistrar</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1462" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method vista.FrmLogin.getBtnRegistrar()<br/>Field vista.FrmLogin.btnRegistrar<br/>At FrmLogin.java:[line 41]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1478');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmLogin.getTxtPassword() may expose internal representation by returning FrmLogin.txtPassword</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1478" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method vista.FrmLogin.getTxtPassword()<br/>Field vista.FrmLogin.txtPassword<br/>At FrmLogin.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1494');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmLogin.getTxtUsuario() may expose internal representation by returning FrmLogin.txtUsuario</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1494" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method vista.FrmLogin.getTxtUsuario()<br/>Field vista.FrmLogin.txtUsuario<br/>At FrmLogin.java:[line 26]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1643');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnCerrarSesion() may expose internal representation by returning FrmPrincipal.btnCerrarSesion</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1643" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnCerrarSesion()<br/>Field vista.FrmPrincipal.btnCerrarSesion<br/>At FrmPrincipal.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1659');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnClientes() may expose internal representation by returning FrmPrincipal.btnClientes</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1659" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnClientes()<br/>Field vista.FrmPrincipal.btnClientes<br/>At FrmPrincipal.java:[line 43]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1675');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnCola() may expose internal representation by returning FrmPrincipal.btnCola</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1675" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnCola()<br/>Field vista.FrmPrincipal.btnCola<br/>At FrmPrincipal.java:[line 44]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1691');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnHistorial() may expose internal representation by returning FrmPrincipal.btnHistorial</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1691" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnHistorial()<br/>Field vista.FrmPrincipal.btnHistorial<br/>At FrmPrincipal.java:[line 46]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1707');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnInicio() may expose internal representation by returning FrmPrincipal.btnInicio</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1707" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnInicio()<br/>Field vista.FrmPrincipal.btnInicio<br/>At FrmPrincipal.java:[line 42]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1723');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnInventario() may expose internal representation by returning FrmPrincipal.btnInventario</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1723" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnInventario()<br/>Field vista.FrmPrincipal.btnInventario<br/>At FrmPrincipal.java:[line 45]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1739');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnPos() may expose internal representation by returning FrmPrincipal.btnPos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1739" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnPos()<br/>Field vista.FrmPrincipal.btnPos<br/>At FrmPrincipal.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1756');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getBtnReportes() may expose internal representation by returning FrmPrincipal.btnReportes</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1756" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getBtnReportes()<br/>Field vista.FrmPrincipal.btnReportes<br/>At FrmPrincipal.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1772');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getLblRolActual() may expose internal representation by returning FrmPrincipal.lblRolActual</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1772" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getLblRolActual()<br/>Field vista.FrmPrincipal.lblRolActual<br/>At FrmPrincipal.java:[line 51]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1788');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.FrmPrincipal.getLblUsuarioActual() may expose internal representation by returning FrmPrincipal.lblUsuarioActual</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1788" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method vista.FrmPrincipal.getLblUsuarioActual()<br/>Field vista.FrmPrincipal.lblUsuarioActual<br/>At FrmPrincipal.java:[line 50]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1909');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getBtnEliminar() may expose internal representation by returning PnlClientes.btnEliminar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1909" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getBtnEliminar()<br/>Field vista.PnlClientes.btnEliminar<br/>At PnlClientes.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1926');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getBtnGuardar() may expose internal representation by returning PnlClientes.btnGuardar</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1926" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getBtnGuardar()<br/>Field vista.PnlClientes.btnGuardar<br/>At PnlClientes.java:[line 60]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1942');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getBtnNuevo() may expose internal representation by returning PnlClientes.btnNuevo</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1942" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getBtnNuevo()<br/>Field vista.PnlClientes.btnNuevo<br/>At PnlClientes.java:[line 61]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1958');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getBtnQuitarMoto() may expose internal representation by returning PnlClientes.btnQuitarMoto</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1958" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getBtnQuitarMoto()<br/>Field vista.PnlClientes.btnQuitarMoto<br/>At PnlClientes.java:[line 63]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1974');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getLblMotos() may expose internal representation by returning PnlClientes.lblMotos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1974" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getLblMotos()<br/>Field vista.PnlClientes.lblMotos<br/>At PnlClientes.java:[line 66]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1990');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTblClientes() may expose internal representation by returning PnlClientes.tblClientes</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1990" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTblClientes()<br/>Field vista.PnlClientes.tblClientes<br/>At PnlClientes.java:[line 64]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2006');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTblMotos() may expose internal representation by returning PnlClientes.tblMotos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2006" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTblMotos()<br/>Field vista.PnlClientes.tblMotos<br/>At PnlClientes.java:[line 65]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2022');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtApellidos() may expose internal representation by returning PnlClientes.txtApellidos</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2022" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtApellidos()<br/>Field vista.PnlClientes.txtApellidos<br/>At PnlClientes.java:[line 55]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2038');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtBuscar() may expose internal representation by returning PnlClientes.txtBuscar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2038" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtBuscar()<br/>Field vista.PnlClientes.txtBuscar<br/>At PnlClientes.java:[line 51]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2054');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtCelular() may expose internal representation by returning PnlClientes.txtCelular</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2054" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtCelular()<br/>Field vista.PnlClientes.txtCelular<br/>At PnlClientes.java:[line 53]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2070');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtCorreo() may expose internal representation by returning PnlClientes.txtCorreo</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2070" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtCorreo()<br/>Field vista.PnlClientes.txtCorreo<br/>At PnlClientes.java:[line 56]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2086');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtDni() may expose internal representation by returning PnlClientes.txtDni</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2086" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtDni()<br/>Field vista.PnlClientes.txtDni<br/>At PnlClientes.java:[line 52]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2103');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtMarca() may expose internal representation by returning PnlClientes.txtMarca</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2103" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtMarca()<br/>Field vista.PnlClientes.txtMarca<br/>At PnlClientes.java:[line 58]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2119');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtModelo() may expose internal representation by returning PnlClientes.txtModelo</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2119" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtModelo()<br/>Field vista.PnlClientes.txtModelo<br/>At PnlClientes.java:[line 59]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2135');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtNombres() may expose internal representation by returning PnlClientes.txtNombres</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2135" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtNombres()<br/>Field vista.PnlClientes.txtNombres<br/>At PnlClientes.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2151');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlClientes.getTxtPlaca() may expose internal representation by returning PnlClientes.txtPlaca</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2151" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method vista.PnlClientes.getTxtPlaca()<br/>Field vista.PnlClientes.txtPlaca<br/>At PnlClientes.java:[line 57]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2197');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getBtnAsignar() may expose internal representation by returning PnlCola.btnAsignar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2197" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getBtnAsignar()<br/>Field vista.PnlCola.btnAsignar<br/>At PnlCola.java:[line 39]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2213');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getBtnBuscarPlaca() may expose internal representation by returning PnlCola.btnBuscarPlaca</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2213" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getBtnBuscarPlaca()<br/>Field vista.PnlCola.btnBuscarPlaca<br/>At PnlCola.java:[line 34]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2229');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getBtnIniciar() may expose internal representation by returning PnlCola.btnIniciar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2229" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getBtnIniciar()<br/>Field vista.PnlCola.btnIniciar<br/>At PnlCola.java:[line 40]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2245');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getBtnRegistrarIngreso() may expose internal representation by returning PnlCola.btnRegistrarIngreso</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2245" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getBtnRegistrarIngreso()<br/>Field vista.PnlCola.btnRegistrarIngreso<br/>At PnlCola.java:[line 37]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2261');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getCboMecanico() may expose internal representation by returning PnlCola.cboMecanico</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2261" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getCboMecanico()<br/>Field vista.PnlCola.cboMecanico<br/>At PnlCola.java:[line 38]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2278');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getLblResumen() may expose internal representation by returning PnlCola.lblResumen</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2278" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getLblResumen()<br/>Field vista.PnlCola.lblResumen<br/>At PnlCola.java:[line 41]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2294');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getLblVehiculo() may expose internal representation by returning PnlCola.lblVehiculo</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2294" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getLblVehiculo()<br/>Field vista.PnlCola.lblVehiculo<br/>At PnlCola.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2310');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getTblCola() may expose internal representation by returning PnlCola.tblCola</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2310" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getTblCola()<br/>Field vista.PnlCola.tblCola<br/>At PnlCola.java:[line 42]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2326');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getTxaFalla() may expose internal representation by returning PnlCola.txaFalla</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2326" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getTxaFalla()<br/>Field vista.PnlCola.txaFalla<br/>At PnlCola.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2342');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlCola.getTxtPlacaIngreso() may expose internal representation by returning PnlCola.txtPlacaIngreso</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2342" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method vista.PnlCola.getTxtPlacaIngreso()<br/>Field vista.PnlCola.txtPlacaIngreso<br/>At PnlCola.java:[line 33]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2388');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getBtnAgregar() may expose internal representation by returning PnlHistorial.btnAgregar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2388" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getBtnAgregar()<br/>Field vista.PnlHistorial.btnAgregar<br/>At PnlHistorial.java:[line 46]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2404');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getBtnBuscarHistorial() may expose internal representation by returning PnlHistorial.btnBuscarHistorial</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2404" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getBtnBuscarHistorial()<br/>Field vista.PnlHistorial.btnBuscarHistorial<br/>At PnlHistorial.java:[line 38]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2420');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getBtnCompletar() may expose internal representation by returning PnlHistorial.btnCompletar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2420" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getBtnCompletar()<br/>Field vista.PnlHistorial.btnCompletar<br/>At PnlHistorial.java:[line 50]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2436');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getBtnGuardarAvance() may expose internal representation by returning PnlHistorial.btnGuardarAvance</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2436" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getBtnGuardarAvance()<br/>Field vista.PnlHistorial.btnGuardarAvance<br/>At PnlHistorial.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2453');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getBtnQuitarRepuesto() may expose internal representation by returning PnlHistorial.btnQuitarRepuesto</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2453" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getBtnQuitarRepuesto()<br/>Field vista.PnlHistorial.btnQuitarRepuesto<br/>At PnlHistorial.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2469');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getCboEstado() may expose internal representation by returning PnlHistorial.cboEstado</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2469" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getCboEstado()<br/>Field vista.PnlHistorial.cboEstado<br/>At PnlHistorial.java:[line 42]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2485');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getCboMecanicoAt() may expose internal representation by returning PnlHistorial.cboMecanicoAt</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2485" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getCboMecanicoAt()<br/>Field vista.PnlHistorial.cboMecanicoAt<br/>At PnlHistorial.java:[line 43]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2501');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getCboProducto() may expose internal representation by returning PnlHistorial.cboProducto</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2501" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getCboProducto()<br/>Field vista.PnlHistorial.cboProducto<br/>At PnlHistorial.java:[line 44]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2517');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getLblHistorialMoto() may expose internal representation by returning PnlHistorial.lblHistorialMoto</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2517" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getLblHistorialMoto()<br/>Field vista.PnlHistorial.lblHistorialMoto<br/>At PnlHistorial.java:[line 39]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2533');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getLblOrden() may expose internal representation by returning PnlHistorial.lblOrden</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2533" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getLblOrden()<br/>Field vista.PnlHistorial.lblOrden<br/>At PnlHistorial.java:[line 40]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2549');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getLblTotal() may expose internal representation by returning PnlHistorial.lblTotal</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2549" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getLblTotal()<br/>Field vista.PnlHistorial.lblTotal<br/>At PnlHistorial.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2565');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getSpnCantidad() may expose internal representation by returning PnlHistorial.spnCantidad</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2565" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getSpnCantidad()<br/>Field vista.PnlHistorial.spnCantidad<br/>At PnlHistorial.java:[line 45]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2581');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getTblActivas() may expose internal representation by returning PnlHistorial.tblActivas</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2581" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getTblActivas()<br/>Field vista.PnlHistorial.tblActivas<br/>At PnlHistorial.java:[line 34]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2597');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getTblDetalle() may expose internal representation by returning PnlHistorial.tblDetalle</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2597" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getTblDetalle()<br/>Field vista.PnlHistorial.tblDetalle<br/>At PnlHistorial.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2613');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getTblHistorial() may expose internal representation by returning PnlHistorial.tblHistorial</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2613" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getTblHistorial()<br/>Field vista.PnlHistorial.tblHistorial<br/>At PnlHistorial.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2630');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getTxaDiagnostico() may expose internal representation by returning PnlHistorial.txaDiagnostico</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2630" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getTxaDiagnostico()<br/>Field vista.PnlHistorial.txaDiagnostico<br/>At PnlHistorial.java:[line 41]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2646');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlHistorial.getTxtBuscarPlaca() may expose internal representation by returning PnlHistorial.txtBuscarPlaca</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2646" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method vista.PnlHistorial.getTxtBuscarPlaca()<br/>Field vista.PnlHistorial.txtBuscarPlaca<br/>At PnlHistorial.java:[line 37]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2692');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblBienvenida() may expose internal representation by returning PnlInicio.lblBienvenida</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2692" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblBienvenida()<br/>Field vista.PnlInicio.lblBienvenida<br/>At PnlInicio.java:[line 23]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2708');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblEnColaValor() may expose internal representation by returning PnlInicio.lblEnColaValor</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2708" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblEnColaValor()<br/>Field vista.PnlInicio.lblEnColaValor<br/>At PnlInicio.java:[line 27]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2724');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblFecha() may expose internal representation by returning PnlInicio.lblFecha</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2724" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblFecha()<br/>Field vista.PnlInicio.lblFecha<br/>At PnlInicio.java:[line 24]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2740');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblIngresosMesValor() may expose internal representation by returning PnlInicio.lblIngresosMesValor</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2740" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblIngresosMesValor()<br/>Field vista.PnlInicio.lblIngresosMesValor<br/>At PnlInicio.java:[line 26]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2756');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblStockBajoValor() may expose internal representation by returning PnlInicio.lblStockBajoValor</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2756" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblStockBajoValor()<br/>Field vista.PnlInicio.lblStockBajoValor<br/>At PnlInicio.java:[line 28]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2772');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getLblVentasHoyValor() may expose internal representation by returning PnlInicio.lblVentasHoyValor</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2772" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getLblVentasHoyValor()<br/>Field vista.PnlInicio.lblVentasHoyValor<br/>At PnlInicio.java:[line 25]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2788');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getTblCola() may expose internal representation by returning PnlInicio.tblCola</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2788" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getTblCola()<br/>Field vista.PnlInicio.tblCola<br/>At PnlInicio.java:[line 29]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2805');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInicio.getTblVentas() may expose internal representation by returning PnlInicio.tblVentas</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2805" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method vista.PnlInicio.getTblVentas()<br/>Field vista.PnlInicio.tblVentas<br/>At PnlInicio.java:[line 30]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2851');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getBtnEliminarProd() may expose internal representation by returning PnlInventario.btnEliminarProd</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2851" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getBtnEliminarProd()<br/>Field vista.PnlInventario.btnEliminarProd<br/>At PnlInventario.java:[line 58]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2867');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getBtnGuardarProd() may expose internal representation by returning PnlInventario.btnGuardarProd</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2867" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getBtnGuardarProd()<br/>Field vista.PnlInventario.btnGuardarProd<br/>At PnlInventario.java:[line 56]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2883');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getBtnNuevoProd() may expose internal representation by returning PnlInventario.btnNuevoProd</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2883" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getBtnNuevoProd()<br/>Field vista.PnlInventario.btnNuevoProd<br/>At PnlInventario.java:[line 57]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2899');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getBtnReponer() may expose internal representation by returning PnlInventario.btnReponer</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2899" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getBtnReponer()<br/>Field vista.PnlInventario.btnReponer<br/>At PnlInventario.java:[line 60]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2915');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getCboCategoria() may expose internal representation by returning PnlInventario.cboCategoria</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2915" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getCboCategoria()<br/>Field vista.PnlInventario.cboCategoria<br/>At PnlInventario.java:[line 52]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2931');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getCboFiltro() may expose internal representation by returning PnlInventario.cboFiltro</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2931" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getCboFiltro()<br/>Field vista.PnlInventario.cboFiltro<br/>At PnlInventario.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2947');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getLblListadoProd() may expose internal representation by returning PnlInventario.lblListadoProd</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2947" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getLblListadoProd()<br/>Field vista.PnlInventario.lblListadoProd<br/>At PnlInventario.java:[line 63]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2963');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getSpnReponer() may expose internal representation by returning PnlInventario.spnReponer</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2963" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getSpnReponer()<br/>Field vista.PnlInventario.spnReponer<br/>At PnlInventario.java:[line 59]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2980');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getTblProductos() may expose internal representation by returning PnlInventario.tblProductos</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2980" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getTblProductos()<br/>Field vista.PnlInventario.tblProductos<br/>At PnlInventario.java:[line 64]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2996');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getTxtBuscarProd() may expose internal representation by returning PnlInventario.txtBuscarProd</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2996" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getTxtBuscarProd()<br/>Field vista.PnlInventario.txtBuscarProd<br/>At PnlInventario.java:[line 61]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3012');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getTxtNombre() may expose internal representation by returning PnlInventario.txtNombre</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3012" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getTxtNombre()<br/>Field vista.PnlInventario.txtNombre<br/>At PnlInventario.java:[line 53]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3028');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getTxtPrecio() may expose internal representation by returning PnlInventario.txtPrecio</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3028" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getTxtPrecio()<br/>Field vista.PnlInventario.txtPrecio<br/>At PnlInventario.java:[line 55]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3044');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlInventario.getTxtStock() may expose internal representation by returning PnlInventario.txtStock</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3044" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method vista.PnlInventario.getTxtStock()<br/>Field vista.PnlInventario.txtStock<br/>At PnlInventario.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3090');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getBtnAgregarProducto() may expose internal representation by returning PnlPos.btnAgregarProducto</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3090" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getBtnAgregarProducto()<br/>Field vista.PnlPos.btnAgregarProducto<br/>At PnlPos.java:[line 45]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3106');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getBtnGenerar() may expose internal representation by returning PnlPos.btnGenerar</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3106" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getBtnGenerar()<br/>Field vista.PnlPos.btnGenerar<br/>At PnlPos.java:[line 55]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3122');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getBtnQuitarItem() may expose internal representation by returning PnlPos.btnQuitarItem</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3122" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getBtnQuitarItem()<br/>Field vista.PnlPos.btnQuitarItem<br/>At PnlPos.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3138');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getBtnVaciar() may expose internal representation by returning PnlPos.btnVaciar</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3138" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getBtnVaciar()<br/>Field vista.PnlPos.btnVaciar<br/>At PnlPos.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3155');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getCboProductoPos() may expose internal representation by returning PnlPos.cboProductoPos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3155" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getCboProductoPos()<br/>Field vista.PnlPos.cboProductoPos<br/>At PnlPos.java:[line 43]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3171');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getCboTipo() may expose internal representation by returning PnlPos.cboTipo</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3171" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getCboTipo()<br/>Field vista.PnlPos.cboTipo<br/>At PnlPos.java:[line 51]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3187');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getLblClientePos() may expose internal representation by returning PnlPos.lblClientePos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3187" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getLblClientePos()<br/>Field vista.PnlPos.lblClientePos<br/>At PnlPos.java:[line 50]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3203');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getLblManoObraRes() may expose internal representation by returning PnlPos.lblManoObraRes</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3203" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getLblManoObraRes()<br/>Field vista.PnlPos.lblManoObraRes<br/>At PnlPos.java:[line 53]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3219');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getLblSubtotalRep() may expose internal representation by returning PnlPos.lblSubtotalRep</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3219" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getLblSubtotalRep()<br/>Field vista.PnlPos.lblSubtotalRep<br/>At PnlPos.java:[line 52]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3235');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getLblTotalPos() may expose internal representation by returning PnlPos.lblTotalPos</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3235" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getLblTotalPos()<br/>Field vista.PnlPos.lblTotalPos<br/>At PnlPos.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3251');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getSpnCantidadPos() may expose internal representation by returning PnlPos.spnCantidadPos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3251" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getSpnCantidadPos()<br/>Field vista.PnlPos.spnCantidadPos<br/>At PnlPos.java:[line 44]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3267');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getTblCarrito() may expose internal representation by returning PnlPos.tblCarrito</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3267" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getTblCarrito()<br/>Field vista.PnlPos.tblCarrito<br/>At PnlPos.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3283');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getTblOrdenesPos() may expose internal representation by returning PnlPos.tblOrdenesPos</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3283" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getTblOrdenesPos()<br/>Field vista.PnlPos.tblOrdenesPos<br/>At PnlPos.java:[line 42]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3299');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlPos.getTxtManoObra() may expose internal representation by returning PnlPos.txtManoObra</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3299" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method vista.PnlPos.getTxtManoObra()<br/>Field vista.PnlPos.txtManoObra<br/>At PnlPos.java:[line 46]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3346');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getBtnExportar() may expose internal representation by returning PnlReportes.btnExportar</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3346" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getBtnExportar()<br/>Field vista.PnlReportes.btnExportar<br/>At PnlReportes.java:[line 51]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3362');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getBtnGenerarRep() may expose internal representation by returning PnlReportes.btnGenerarRep</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3362" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getBtnGenerarRep()<br/>Field vista.PnlReportes.btnGenerarRep<br/>At PnlReportes.java:[line 50]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3378');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getCboTipoReporte() may expose internal representation by returning PnlReportes.cboTipoReporte</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3378" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getCboTipoReporte()<br/>Field vista.PnlReportes.cboTipoReporte<br/>At PnlReportes.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3394');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getLblResumenRep() may expose internal representation by returning PnlReportes.lblResumenRep</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3394" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getLblResumenRep()<br/>Field vista.PnlReportes.lblResumenRep<br/>At PnlReportes.java:[line 53]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3410');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getLblVistaPrevia() may expose internal representation by returning PnlReportes.lblVistaPrevia</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3410" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getLblVistaPrevia()<br/>Field vista.PnlReportes.lblVistaPrevia<br/>At PnlReportes.java:[line 52]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3426');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getSpnDesde() may expose internal representation by returning PnlReportes.spnDesde</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3426" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getSpnDesde()<br/>Field vista.PnlReportes.spnDesde<br/>At PnlReportes.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3442');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getSpnHasta() may expose internal representation by returning PnlReportes.spnHasta</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3442" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getSpnHasta()<br/>Field vista.PnlReportes.spnHasta<br/>At PnlReportes.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3458');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>vista.PnlReportes.getTblReporte() may expose internal representation by returning PnlReportes.tblReporte</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3458" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method vista.PnlReportes.getTblReporte()<br/>Field vista.PnlReportes.tblReporte<br/>At PnlReportes.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e44');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorClientes(PnlClientes, ClienteDAO, VehiculoDAO) may expose internal representation by storing an externally mutable object into ControladorClientes.vista</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e44" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorClientes<br/>In method new controlador.ControladorClientes(PnlClientes, ClienteDAO, VehiculoDAO)<br/>Field controlador.ControladorClientes.vista<br/>Local variable named vista<br/>At ControladorClientes.java:[line 34]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e62');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorCola(PnlCola, OrdenServicioDAO, VehiculoDAO, ClienteDAO, UsuarioDAO) may expose internal representation by storing an externally mutable object into ControladorCola.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e62" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorCola<br/>In method new controlador.ControladorCola(PnlCola, OrdenServicioDAO, VehiculoDAO, ClienteDAO, UsuarioDAO)<br/>Field controlador.ControladorCola.vista<br/>Local variable named vista<br/>At ControladorCola.java:[line 41]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e104');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorHistorial(PnlHistorial, OrdenServicioDAO, ProductoDAO, UsuarioDAO, VehiculoDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorHistorial.usuario</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e104" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorHistorial<br/>In method new controlador.ControladorHistorial(PnlHistorial, OrdenServicioDAO, ProductoDAO, UsuarioDAO, VehiculoDAO, Usuario)<br/>Field controlador.ControladorHistorial.usuario<br/>Local variable named usuario<br/>At ControladorHistorial.java:[line 60]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e122');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorHistorial(PnlHistorial, OrdenServicioDAO, ProductoDAO, UsuarioDAO, VehiculoDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorHistorial.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e122" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorHistorial<br/>In method new controlador.ControladorHistorial(PnlHistorial, OrdenServicioDAO, ProductoDAO, UsuarioDAO, VehiculoDAO, Usuario)<br/>Field controlador.ControladorHistorial.vista<br/>Local variable named vista<br/>At ControladorHistorial.java:[line 55]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e156');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorInicio(PnlInicio, DashboardDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorInicio.usuario</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e156" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorInicio<br/>In method new controlador.ControladorInicio(PnlInicio, DashboardDAO, Usuario)<br/>Field controlador.ControladorInicio.usuario<br/>Local variable named usuario<br/>At ControladorInicio.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e174');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorInicio(PnlInicio, DashboardDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorInicio.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e174" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorInicio<br/>In method new controlador.ControladorInicio(PnlInicio, DashboardDAO, Usuario)<br/>Field controlador.ControladorInicio.vista<br/>Local variable named vista<br/>At ControladorInicio.java:[line 33]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e192');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorInventario(PnlInventario, ProductoDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorInventario.vista</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e192" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorInventario<br/>In method new controlador.ControladorInventario(PnlInventario, ProductoDAO, Usuario)<br/>Field controlador.ControladorInventario.vista<br/>Local variable named vista<br/>At ControladorInventario.java:[line 32]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e287');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorLogin(FrmLogin, UsuarioDAO, ControlIntentos) may expose internal representation by storing an externally mutable object into ControladorLogin.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e287" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method new controlador.ControladorLogin(FrmLogin, UsuarioDAO, ControlIntentos)<br/>Field controlador.ControladorLogin.vista<br/>Local variable named vista<br/>At ControladorLogin.java:[line 34]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e329');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorPos.cajero</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e329" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorPos<br/>In method new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario)<br/>Field controlador.ControladorPos.cajero<br/>Local variable named cajero<br/>At ControladorPos.java:[line 51]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e347');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorPos.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e347" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorPos<br/>In method new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario)<br/>Field controlador.ControladorPos.vista<br/>Local variable named vista<br/>At ControladorPos.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e483');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorPrincipal(FrmPrincipal, Usuario) may expose internal representation by storing an externally mutable object into ControladorPrincipal.usuario</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e483" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorPrincipal<br/>In method new controlador.ControladorPrincipal(FrmPrincipal, Usuario)<br/>Field controlador.ControladorPrincipal.usuario<br/>Local variable named usuario<br/>At ControladorPrincipal.java:[line 47]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e501');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorPrincipal(FrmPrincipal, Usuario) may expose internal representation by storing an externally mutable object into ControladorPrincipal.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e501" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorPrincipal<br/>In method new controlador.ControladorPrincipal(FrmPrincipal, Usuario)<br/>Field controlador.ControladorPrincipal.vista<br/>Local variable named vista<br/>At ControladorPrincipal.java:[line 46]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e568');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorReportes(PnlReportes, ReporteDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorReportes.usuario</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e568" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method new controlador.ControladorReportes(PnlReportes, ReporteDAO, Usuario)<br/>Field controlador.ControladorReportes.usuario<br/>Local variable named usuario<br/>At ControladorReportes.java:[line 42]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e586');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new controlador.ControladorReportes(PnlReportes, ReporteDAO, Usuario) may expose internal representation by storing an externally mutable object into ControladorReportes.vista</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e586" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method new controlador.ControladorReportes(PnlReportes, ReporteDAO, Usuario)<br/>Field controlador.ControladorReportes.vista<br/>Local variable named vista<br/>At ControladorReportes.java:[line 40]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1385');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new modelo.Reporte(String, List, List, String) may expose internal representation by storing an externally mutable object into Reporte.columnas</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1385" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class modelo.Reporte<br/>In method new modelo.Reporte(String, List, List, String)<br/>Field modelo.Reporte.columnas<br/>Local variable named columnas<br/>At Reporte.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1403');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new modelo.Reporte(String, List, List, String) may expose internal representation by storing an externally mutable object into Reporte.filas</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1403" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class modelo.Reporte<br/>In method new modelo.Reporte(String, List, List, String)<br/>Field modelo.Reporte.filas<br/>Local variable named filas<br/>At Reporte.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e365');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method cargar() is called from constructor new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario).</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e365" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class controlador.ControladorPos<br/>In method new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario)<br/>Called method controlador.ControladorPos.cargar()<br/>At ControladorPos.java:[line 76]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1510');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setResizable(boolean) is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1510" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method java.awt.Frame.setResizable(boolean)<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1525');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setTitle(String) is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1525" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method java.awt.Frame.setTitle(String)<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1540');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method pack() is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1540" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method java.awt.Window.pack()<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1555');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLocationRelativeTo(Component) is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1555" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method java.awt.Window.setLocationRelativeTo(Component)<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1570');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method getContentPane() is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1570" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method javax.swing.JFrame.getContentPane()<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1586');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method getRootPane() is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1586" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method javax.swing.JFrame.getRootPane()<br/>At FrmLogin.java:[line 21]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1601');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setDefaultCloseOperation(int) is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1601" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method javax.swing.JFrame.setDefaultCloseOperation(int)<br/>At FrmLogin.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1616');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setIconImage(Image) is called from constructor new vista.FrmLogin().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1616" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method new vista.FrmLogin()<br/>Called method javax.swing.JFrame.setIconImage(Image)<br/>At FrmLogin.java:[line 16]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1804');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setResizable(boolean) is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1804" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method java.awt.Frame.setResizable(boolean)<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1819');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setTitle(String) is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1819" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method java.awt.Frame.setTitle(String)<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1834');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method pack() is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1834" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method java.awt.Window.pack()<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1849');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLocationRelativeTo(Component) is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1849" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method java.awt.Window.setLocationRelativeTo(Component)<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1864');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method getContentPane() is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1864" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method javax.swing.JFrame.getContentPane()<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1879');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setDefaultCloseOperation(int) is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1879" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method javax.swing.JFrame.setDefaultCloseOperation(int)<br/>At FrmPrincipal.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1894');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setIconImage(Image) is called from constructor new vista.FrmPrincipal().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1894" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.FrmPrincipal<br/>In method new vista.FrmPrincipal()<br/>Called method javax.swing.JFrame.setIconImage(Image)<br/>At FrmPrincipal.java:[line 16]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2167');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlClientes().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2167" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method new vista.PnlClientes()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlClientes.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2182');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlClientes().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2182" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlClientes<br/>In method new vista.PnlClientes()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlClientes.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2358');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlCola().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2358" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method new vista.PnlCola()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlCola.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2373');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlCola().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2373" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlCola<br/>In method new vista.PnlCola()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlCola.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2662');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlHistorial().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2662" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method new vista.PnlHistorial()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlHistorial.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2677');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlHistorial().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2677" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlHistorial<br/>In method new vista.PnlHistorial()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlHistorial.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e2821');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlInicio().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e2821" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method new vista.PnlInicio()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlInicio.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e2836');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlInicio().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e2836" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlInicio<br/>In method new vista.PnlInicio()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlInicio.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3060');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlInventario().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3060" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method new vista.PnlInventario()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlInventario.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3075');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlInventario().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3075" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlInventario<br/>In method new vista.PnlInventario()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlInventario.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3315');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlPos().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3315" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method new vista.PnlPos()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlPos.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3331');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlPos().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3331" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlPos<br/>In method new vista.PnlPos()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlPos.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e3474');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setLayout(LayoutManager) is called from constructor new vista.PnlReportes().</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e3474" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method new vista.PnlReportes()<br/>Called method java.awt.Container.setLayout(LayoutManager)<br/>At PnlReportes.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e3489');">
+            <td>
+               <span class="priority-3">MC</span>
+            </td>
+            <td>Overridable method setBackground(Color) is called from constructor new vista.PnlReportes().</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e3489" style="display: none;">
+                  <a href="#MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">Bug type MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR (click for details)</a>
+                  <br/>In class vista.PnlReportes<br/>In method new vista.PnlReportes()<br/>Called method javax.swing.JComponent.setBackground(Color)<br/>At PnlReportes.java:[line 15]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_PERFORMANCE">Performance Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e140');">
+            <td>
+               <span class="priority-3">SIC</span>
+            </td>
+            <td>The class controlador.ControladorHistorial$1 could be refactored into a named _static_ inner class</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e140" style="display: none;">
+                  <a href="#SIC_INNER_SHOULD_BE_STATIC_ANON">Bug type SIC_INNER_SHOULD_BE_STATIC_ANON (click for details)</a>
+                  <br/>Anonymous class controlador.ControladorHistorial$1<br/>In class controlador.ControladorHistorial<br/>In method new controlador.ControladorHistorial(PnlHistorial, OrdenServicioDAO, ProductoDAO, UsuarioDAO, VehiculoDAO, Usuario)<br/>At ControladorHistorial.java:[line 63]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e380');">
+            <td>
+               <span class="priority-3">SIC</span>
+            </td>
+            <td>The class controlador.ControladorPos$1 could be refactored into a named _static_ inner class</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e380" style="display: none;">
+                  <a href="#SIC_INNER_SHOULD_BE_STATIC_ANON">Bug type SIC_INNER_SHOULD_BE_STATIC_ANON (click for details)</a>
+                  <br/>Anonymous class controlador.ControladorPos$1<br/>In class controlador.ControladorPos<br/>In method new controlador.ControladorPos(PnlPos, OrdenServicioDAO, ProductoDAO, ComprobanteDAO, Usuario)<br/>At ControladorPos.java:[line 53]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_SECURITY">Security Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e80');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;[Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e80" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorHistorial<br/>In method controlador.ControladorHistorial.agregarRepuesto()<br/>At ControladorHistorial.java:[line 182]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;[Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Producto.getNombre()Ljava/lang/String;<br/>Unknown source modelo/Producto.nombre<br/>At ControladorHistorial.java:[line 183]<br/>At Producto.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e211');">
+            <td>
+               <span class="priority-2">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e211" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method controlador.ControladorLogin.ingresar()<br/>At ControladorLogin.java:[line 58]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Tainted source javax/swing/JTextField.getText()Ljava/lang/String;<br/>At ControladorLogin.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e231');">
+            <td>
+               <span class="priority-2">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e231" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method controlador.ControladorLogin.ingresar()<br/>At ControladorLogin.java:[line 67]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Tainted source javax/swing/JTextField.getText()Ljava/lang/String;<br/>At ControladorLogin.java:[line 48]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e251');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e251" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method controlador.ControladorLogin.ingresar()<br/>At ControladorLogin.java:[line 80]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Usuario.getNombreRol()Ljava/lang/String;<br/>Unknown source modelo/Usuario.nombreRol<br/>At ControladorLogin.java:[line 80]<br/>At Usuario.java:[line 81]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e397');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e397" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorPrincipal<br/>In method controlador.ControladorPrincipal.abrir(Modulo)<br/>At ControladorPrincipal.java:[line 124]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source controlador/ControladorPrincipal.abrir(Lutil/Modulo;)V parameter 0<br/>At ControladorPrincipal.java:[line 49]<br/>At ControladorPrincipal.java:[line 59]<br/>At ControladorPrincipal.java:[line 61]<br/>At ControladorPrincipal.java:[line 99]<br/>At ControladorPrincipal.java:[line 108]<br/>At Modulo.java:[line 12]<br/>At Permisos.java:[line 19]<br/>At Permisos.java:[line 20]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e432');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e432" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorPrincipal<br/>In method controlador.ControladorPrincipal.cerrarSesion()<br/>At ControladorPrincipal.java:[line 138]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Usuario.username<br/>Unknown source modelo/Usuario.getUsername()Ljava/lang/String;<br/>At ControladorPrincipal.java:[line 138]<br/>At Usuario.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e519');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;[Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e519" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method controlador.ControladorReportes.exportar()<br/>At ControladorReportes.java:[line 115]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;[Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Usuario.username<br/>Unknown source modelo/Reporte.titulo()Ljava/lang/String;<br/>Unknown source controlador/ControladorReportes.periodo()Ljava/lang/String;<br/>Unknown source java/io/File.getName()Ljava/lang/String;<br/>Unknown source modelo/Usuario.getUsername()Ljava/lang/String;<br/>Unknown source modelo/Reporte.titulo<br/>At ControladorReportes.java:[line 115]<br/>At Reporte.java:[line 9]<br/>At Usuario.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e637');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e637" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.actualizar(Cliente)<br/>At ClienteDAOImpl.java:[line 143]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Cliente.dni<br/>Unknown source modelo/Cliente.getDni()Ljava/lang/String;<br/>At ClienteDAOImpl.java:[line 143]<br/>At Cliente.java:[line 40]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e661');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e661" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.actualizar(Cliente)<br/>At ClienteDAOImpl.java:[line 147]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e677');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e677" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.buscarPorId(int)<br/>At ClienteDAOImpl.java:[line 67]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e693');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e693" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.eliminar(int)<br/>At ClienteDAOImpl.java:[line 171]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e709');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e709" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.existeDni(String, int)<br/>At ClienteDAOImpl.java:[line 83]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e725');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e725" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.registrar(Cliente, Vehiculo)<br/>At ClienteDAOImpl.java:[line 116]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e741');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e741" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ClienteDAOImpl<br/>In method dao.ClienteDAOImpl.registrar(Cliente, Vehiculo)<br/>At ClienteDAOImpl.java:[line 124]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e757');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;[Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e757" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ComprobanteDAOImpl<br/>In method dao.ComprobanteDAOImpl.generar(int, int, String, BigDecimal, List)<br/>At ComprobanteDAOImpl.java:[line 67]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;[Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source dao/ComprobanteDAOImpl.generar(IILjava/lang/String;Ljava/math/BigDecimal;Ljava/util/List;)I parameter 1<br/>Unknown source dao/ComprobanteDAOImpl.generar(IILjava/lang/String;Ljava/math/BigDecimal;Ljava/util/List;)I parameter 2<br/>Method usage not detected</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e779');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e779" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ComprobanteDAOImpl<br/>In method dao.ComprobanteDAOImpl.generar(int, int, String, BigDecimal, List)<br/>At ComprobanteDAOImpl.java:[line 72]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source java/sql/SQLException.getMessage()Ljava/lang/String;</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e797');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e797" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ComprobanteDAOImpl<br/>In method dao.ComprobanteDAOImpl.generar(int, int, String, BigDecimal, List)<br/>At ComprobanteDAOImpl.java:[line 76]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e854');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e854" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.actualizar(String, Object, int, String)<br/>At OrdenServicioDAOImpl.java:[line 235]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;)V<br/>Sink parameter 0<br/>Unknown source dao/OrdenServicioDAOImpl.actualizar(Ljava/lang/String;Ljava/lang/Object;ILjava/lang/String;)Z parameter 0<br/>At OrdenServicioDAOImpl.java:[line 93]<br/>At OrdenServicioDAOImpl.java:[line 99]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e876');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e876" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.actualizar(String, Object, int, String)<br/>At OrdenServicioDAOImpl.java:[line 239]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e892');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e892" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.completarServicio(int, String, Integer, List)<br/>At OrdenServicioDAOImpl.java:[line 191]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source java/sql/SQLException.getMessage()Ljava/lang/String;</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e910');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e910" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.completarServicio(int, String, Integer, List)<br/>At OrdenServicioDAOImpl.java:[line 195]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e926');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e926" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.guardarAvance(int, String, String, Integer)<br/>At OrdenServicioDAOImpl.java:[line 122]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e942');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e942" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.historialPorVehiculo(int)<br/>At OrdenServicioDAOImpl.java:[line 222]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e958');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e958" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.listarDetalle(int)<br/>At OrdenServicioDAOImpl.java:[line 146]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e974');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e974" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.registrarIngreso(int, String)<br/>At OrdenServicioDAOImpl.java:[line 48]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e990');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e990" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.tieneOrdenActiva(int)<br/>At OrdenServicioDAOImpl.java:[line 65]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1055');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1055" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ProductoDAOImpl<br/>In method dao.ProductoDAOImpl.buscarPorId(int)<br/>At ProductoDAOImpl.java:[line 51]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1071');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1071" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ProductoDAOImpl<br/>In method dao.ProductoDAOImpl.ejecutar(String, String, Object[])<br/>At ProductoDAOImpl.java:[line 109]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source dao/ProductoDAOImpl.ejecutar(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Z parameter 1<br/>At ProductoDAOImpl.java:[line 74]<br/>At ProductoDAOImpl.java:[line 81]<br/>At ProductoDAOImpl.java:[line 88]<br/>At ProductoDAOImpl.java:[line 94]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1098');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1098" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ProductoDAOImpl<br/>In method dao.ProductoDAOImpl.ejecutar(String, String, Object[])<br/>At ProductoDAOImpl.java:[line 113]<br/>Sink method org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source java/sql/SQLException.getMessage()Ljava/lang/String;</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1116');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1116" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.ProductoDAOImpl<br/>In method dao.ProductoDAOImpl.existeNombre(String, int)<br/>At ProductoDAOImpl.java:[line 67]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1152');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1152" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.UsuarioDAOImpl<br/>In method dao.UsuarioDAOImpl.buscarPorUsername(String)<br/>At UsuarioDAOImpl.java:[line 43]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1168');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1168" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.UsuarioDAOImpl<br/>In method dao.UsuarioDAOImpl.listarPorRol(String)<br/>At UsuarioDAOImpl.java:[line 61]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1184');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1184" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.UsuarioDAOImpl<br/>In method dao.UsuarioDAOImpl.registrar(Usuario)<br/>At UsuarioDAOImpl.java:[line 79]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Usuario.username<br/>Unknown source modelo/Usuario.getUsername()Ljava/lang/String;<br/>At UsuarioDAOImpl.java:[line 79]<br/>At Usuario.java:[line 49]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1208');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1208" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.UsuarioDAOImpl<br/>In method dao.UsuarioDAOImpl.registrar(Usuario)<br/>At UsuarioDAOImpl.java:[line 83]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1225');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1225" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.actualizar(Vehiculo)<br/>At VehiculoDAOImpl.java:[line 112]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Vehiculo.placa<br/>Unknown source modelo/Vehiculo.getPlaca()Ljava/lang/String;<br/>At VehiculoDAOImpl.java:[line 112]<br/>At Vehiculo.java:[line 38]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1249');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1249" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.actualizar(Vehiculo)<br/>At VehiculoDAOImpl.java:[line 116]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1265');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1265" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.buscarPorPlaca(String)<br/>At VehiculoDAOImpl.java:[line 60]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1281');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1281" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.existePlaca(String, int)<br/>At VehiculoDAOImpl.java:[line 76]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1297');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1297" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.listarPorCliente(int)<br/>At VehiculoDAOImpl.java:[line 40]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1313');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1313" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.registrar(Vehiculo)<br/>At VehiculoDAOImpl.java:[line 92]<br/>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V<br/>Sink parameter 0<br/>Unknown source modelo/Vehiculo.placa<br/>Unknown source modelo/Vehiculo.getPlaca()Ljava/lang/String;<br/>At VehiculoDAOImpl.java:[line 92]<br/>At Vehiculo.java:[line 38]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1337');">
+            <td>
+               <span class="priority-3">SECCRLFLOG</span>
+            </td>
+            <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1337" style="display: none;">
+                  <a href="#CRLF_INJECTION_LOGS">Bug type CRLF_INJECTION_LOGS (click for details)</a>
+                  <br/>In class dao.VehiculoDAOImpl<br/>In method dao.VehiculoDAOImpl.registrar(Vehiculo)<br/>At VehiculoDAOImpl.java:[line 96]<br/>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e604');">
+            <td>
+               <span class="priority-2">SECPTI</span>
+            </td>
+            <td>This API (java/io/File.&lt;init&gt;(Ljava/lang/String;)V) reads a file whose location might be specified by user input</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e604" style="display: none;">
+                  <a href="#PATH_TRAVERSAL_IN">Bug type PATH_TRAVERSAL_IN (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method controlador.ControladorReportes.exportar()<br/>At ControladorReportes.java:[line 105]<br/>Sink method java/io/File.&lt;init&gt;(Ljava/lang/String;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e620');">
+            <td>
+               <span class="priority-2">SECPTI</span>
+            </td>
+            <td>This API (java/io/File.&lt;init&gt;(Ljava/io/File;Ljava/lang/String;)V) reads a file whose location might be specified by user input</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e620" style="display: none;">
+                  <a href="#PATH_TRAVERSAL_IN">Bug type PATH_TRAVERSAL_IN (click for details)</a>
+                  <br/>In class controlador.ControladorReportes<br/>In method controlador.ControladorReportes.exportar()<br/>At ControladorReportes.java:[line 111]<br/>Sink method java/io/File.&lt;init&gt;(Ljava/io/File;Ljava/lang/String;)V<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e813');">
+            <td>
+               <span class="priority-3">SECSQLIJDBC</span>
+            </td>
+            <td>This use of java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement; can be vulnerable to SQL injection (with JDBC)</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e813" style="display: none;">
+                  <a href="#SQL_INJECTION_JDBC">Bug type SQL_INJECTION_JDBC (click for details)</a>
+                  <br/>In class dao.DashboardDAOImpl<br/>In method dao.DashboardDAOImpl.contar(String, Integer)<br/>At DashboardDAOImpl.java:[line 123]<br/>Sink method java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;<br/>Sink parameter 0<br/>Unknown source dao/DashboardDAOImpl.contar(Ljava/lang/String;Ljava/lang/Integer;)I parameter 1<br/>Method usage detected only with safe arguments</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e834');">
+            <td>
+               <span class="priority-3">SECSQLIJDBC</span>
+            </td>
+            <td>This use of java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement; can be vulnerable to SQL injection (with JDBC)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e834" style="display: none;">
+                  <a href="#SQL_INJECTION_JDBC">Bug type SQL_INJECTION_JDBC (click for details)</a>
+                  <br/>In class dao.DashboardDAOImpl<br/>In method dao.DashboardDAOImpl.sumar(String)<br/>At DashboardDAOImpl.java:[line 111]<br/>Sink method java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;<br/>Sink parameter 0<br/>Unknown source dao/DashboardDAOImpl.sumar(Ljava/lang/String;)Ljava/math/BigDecimal; parameter 0<br/>Method usage detected only with safe arguments</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1006');">
+            <td>
+               <span class="priority-2">SECSQLIJDBC</span>
+            </td>
+            <td>This use of java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement; can be vulnerable to SQL injection (with JDBC)</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1006" style="display: none;">
+                  <a href="#SQL_INJECTION_JDBC">Bug type SQL_INJECTION_JDBC (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.listarPorEstados(String[])<br/>At OrdenServicioDAOImpl.java:[line 76]<br/>Sink method java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;<br/>Sink parameter 0</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1023');">
+            <td>
+               <span class="priority-3">SECSQLIJDBC</span>
+            </td>
+            <td>This use of java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement; can be vulnerable to SQL injection (with JDBC)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1023" style="display: none;">
+                  <a href="#SQL_INJECTION_JDBC">Bug type SQL_INJECTION_JDBC (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.actualizar(String, Object, int, String)<br/>At OrdenServicioDAOImpl.java:[line 230]<br/>Sink method java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;<br/>Sink parameter 0<br/>Unknown source dao/OrdenServicioDAOImpl.actualizar(Ljava/lang/String;Ljava/lang/Object;ILjava/lang/String;)Z parameter 3<br/>Method usage detected only with safe arguments</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1132');">
+            <td>
+               <span class="priority-3">SECSQLIJDBC</span>
+            </td>
+            <td>This use of java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement; can be vulnerable to SQL injection (with JDBC)</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1132" style="display: none;">
+                  <a href="#SQL_INJECTION_JDBC">Bug type SQL_INJECTION_JDBC (click for details)</a>
+                  <br/>In class dao.ProductoDAOImpl<br/>In method dao.ProductoDAOImpl.ejecutar(String, String, Object[])<br/>At ProductoDAOImpl.java:[line 103]<br/>Sink method java/sql/Connection.prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;<br/>Sink parameter 0<br/>Unknown source dao/ProductoDAOImpl.ejecutar(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Z parameter 2<br/>Method usage detected only with safe arguments</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e305');">
+            <td>
+               <span class="priority-3">SECUNI</span>
+            </td>
+            <td>Improper handling of Unicode transformations such as case mapping and normalization.</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e305" style="display: none;">
+                  <a href="#IMPROPER_UNICODE">Bug type IMPROPER_UNICODE (click for details)</a>
+                  <br/>In class controlador.ControladorLogin<br/>In method controlador.ControladorLogin.registrarAdministrador()<br/>At ControladorLogin.java:[line 93]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1043');">
+            <td>
+               <span class="priority-2">SQL</span>
+            </td>
+            <td>A prepared statement is generated from a nonconstant String in dao.OrdenServicioDAOImpl.listarPorEstados(String[])</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1043" style="display: none;">
+                  <a href="#SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING">Bug type SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING (click for details)</a>
+                  <br/>In class dao.OrdenServicioDAOImpl<br/>In method dao.OrdenServicioDAOImpl.listarPorEstados(String[])<br/>At OrdenServicioDAOImpl.java:[line 76]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_STYLE">Dodgy code Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1631');">
+            <td>
+               <span class="priority-3">PZLA</span>
+            </td>
+            <td>Should vista.FrmLogin.pedirDatosAdministrador() return a zero length array rather than null?</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1631" style="display: none;">
+                  <a href="#PZLA_PREFER_ZERO_LENGTH_ARRAYS">Bug type PZLA_PREFER_ZERO_LENGTH_ARRAYS (click for details)</a>
+                  <br/>In class vista.FrmLogin<br/>In method vista.FrmLogin.pedirDatosAdministrador()<br/>At FrmLogin.java:[line 76]</p>
+            </td>
+         </tr>
+      </table>
+      <h1>
+         <a name="Details">Details</a>
+      </h1>
+      <h2>
+         <a name="CT_CONSTRUCTOR_THROW">CT_CONSTRUCTOR_THROW: Be wary of letting constructors throw exceptions.</a>
+      </h2>
+      
+            <p>Classes that throw exceptions in their constructors are vulnerable to Finalizer attacks</p>
+
+            <p>A finalizer attack can be prevented, by declaring the class final, using an empty finalizer declared as final, or by a clever use of a private constructor.</p>
+
+            <p>See <a href="https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/rules/object-orientation-obj/obj11-j/"><code>SEI CERT Rule OBJ-11</code></a>
+            for more information.
+            </p>
+            
+    <h2>
+         <a name="DM_CONVERT_CASE">DM_CONVERT_CASE: Consider using Locale parameterized version of invoked method</a>
+      </h2>
+
+  <p> A String is being converted to upper or lowercase, using the platform's default encoding. This may
+      result in improper conversions when used with international characters. Use the </p>
+      <ul>
+    <li>String.toUpperCase( Locale l )</li>
+    <li>String.toLowerCase( Locale l )</li>
+    </ul>
+      <p>versions instead.</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP">EI_EXPOSE_REP: May expose internal representation by returning reference to mutable object</a>
+      </h2>
+
+  <p> Returning a reference to a mutable object value stored in one of the object's fields
+  exposes the internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Returning a new copy of the object is better approach in many situations.</p>
+  <p>See <a href="https://cwe.mitre.org/data/definitions/374.html">CWE-374: Passing Mutable Objects to an Untrusted Method</a>.
+</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP2">EI_EXPOSE_REP2: May expose internal representation by incorporating reference to mutable object</a>
+      </h2>
+
+  <p> This code stores a reference to an externally mutable object into the
+  internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Storing a copy of the object is better approach in many situations.</p>
+  <p>See <a href="https://cwe.mitre.org/data/definitions/374.html">CWE-374: Passing Mutable Objects to an Untrusted Method</a>.
+</p>
+
+    <h2>
+         <a name="MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR">MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR: An overridable method is called from a constructor</a>
+      </h2>
+      <p>
+      Calling an overridable method during in a constructor may result in the use of uninitialized data. It may also
+      leak the this reference of the partially constructed object. Only static, final or private methods should be
+      invoked from a constructor.</p>
+      <p>
+      See SEI CERT rule <a href="https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/rules/methods-met/met05-j/">MET05-J. Ensure that constructors do not call overridable methods</a>.
+      </p>
+    <h2>
+         <a name="PZLA_PREFER_ZERO_LENGTH_ARRAYS">PZLA_PREFER_ZERO_LENGTH_ARRAYS: Consider returning a zero length array rather than null</a>
+      </h2>
+
+<p> It is often a better design to
+return a length zero array rather than a null reference to indicate that there
+are no results (i.e., an empty list of results).
+This way, no explicit check for null is needed by clients of the method.</p>
+
+<p>On the other hand, using null to indicate
+"there is no answer to this question" is probably appropriate.
+For example, <code>File.listFiles()</code> returns an empty list
+if given a directory containing no files, and returns null if the file
+is not a directory.</p>
+
+    <h2>
+         <a name="CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS: Potential CRLF Injection for logs</a>
+      </h2>
+            
+<p>
+    When data from an untrusted source is put into a logger and not neutralized correctly,
+    an attacker could forge log entries or include malicious content.
+    Inserted false entries could be used to skew statistics, distract the administrator
+    or even to implicate another party in the commission of a malicious act.
+    If the log file is processed automatically, the attacker can render the file unusable
+    by corrupting the format of the file or injecting unexpected characters.
+    An attacker may also inject code or other commands into the log file and take advantage
+    of a vulnerability in the log processing utility (e.g. command injection or XSS).
+</p>
+<br/>
+<p>
+<b>Code at risk:</b><br/>
+<pre>String val = request.getParameter("user");
+String metadata = request.getParameter("metadata");
+[...]
+if(authenticated) {
+    log.info("User " + val + " (" + metadata + ") was authenticated successfully");
+}
+else {
+    log.info("User " + val + " (" + metadata + ") was not authenticated");
+}
+</pre>
+
+A malicious user could send the metadata parameter with the value: <code>"Firefox) was authenticated successfully\r\n[INFO] User bbb (Internet Explorer"</code>.
+</p>
+
+<b>Solution:</b><br/>
+<p>
+You can manually sanitize each parameter.
+<pre>
+log.info("User " + val.replaceAll("[\r\n]","") + " (" + userAgent.replaceAll("[\r\n]","") + ") was not authenticated");
+</pre>
+</p>
+
+<p>
+You can also configure your logger service to replace new line for all message events. Here is sample configuration for LogBack <a href="https://logback.qos.ch/manual/layouts.html#replace">using the <code>replace</code> function</a>.
+<pre>
+&lt;pattern&gt;%-5level - %replace(%msg){'[\r\n]', ''}%n&lt;/pattern&gt;
+</pre>
+</p>
+
+<p>
+Finally, you can use a logger implementation that replace new line by spaces.
+The project <a href="https://github.com/javabeanz/owasp-security-logging">OWASP Security Logging</a> has an implementation for Logback and Log4j.
+</p>
+
+<br/>
+<p>
+    <b>References</b><br/>
+    <a href="https://cwe.mitre.org/data/definitions/117.html">CWE-117: Improper Output Neutralization for Logs</a><br/>
+    <a href="https://cwe.mitre.org/data/definitions/93.html">CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')</a><br/>
+    <a href="https://logback.qos.ch/manual/layouts.html#replace">CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')</a><br/>
+    <a href="https://github.com/javabeanz/owasp-security-logging">OWASP Security Logging</a><br/>
+</p>
+
+
+        <h2>
+         <a name="PATH_TRAVERSAL_IN">PATH_TRAVERSAL_IN: Potential Path Traversal (file read)</a>
+      </h2>
+            
+<p>A file is opened to read its content. The filename comes from an <b>input</b> parameter.
+If an unfiltered parameter is passed to this file API, files from an arbitrary filesystem location could be read.</p>
+<p>This rule identifies <b>potential</b> path traversal vulnerabilities. In many cases, the constructed file path cannot be controlled
+by the user. If that is the case, the reported instance is a false positive.</p>
+<br/>
+
+<p>
+    <b>Vulnerable Code:</b><br/>
+<pre>@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", image); //Weak point
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+
+<p>
+    <b>Solution:</b><br/>
+<pre>import org.apache.commons.io.FilenameUtils;
+
+@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", FilenameUtils.getName(image)); //Fix
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<a href="http://projects.webappsec.org/w/page/13246952/Path%20Traversal">WASC: Path Traversal</a><br/>
+<a href="https://www.owasp.org/index.php/Path_Traversal">OWASP: Path Traversal</a><br/>
+<a href="https://capec.mitre.org/data/definitions/126.html">CAPEC-126: Path Traversal</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/22.html">CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</a>
+</p>
+
+        <h2>
+         <a name="SQL_INJECTION_JDBC">SQL_INJECTION_JDBC: Potential JDBC Injection</a>
+      </h2>
+            
+<p>
+The input values included in SQL queries need to be passed in safely.
+Bind variables in prepared statements can be used to easily mitigate the risk of SQL injection.
+</p>
+
+<p>
+    <b>Vulnerable Code:</b><br/>
+    <pre>Connection conn = [...];
+Statement stmt = con.createStatement();
+ResultSet rs = stmt.executeQuery("update COFFEES set SALES = "+nbSales+" where COF_NAME = '"+coffeeName+"'");</pre>
+</p>
+<p>
+    <b>Solution:</b><br/>
+    <pre>Connection conn = [...];
+conn.prepareStatement("update COFFEES set SALES = ? where COF_NAME = ?");
+updateSales.setInt(1, nbSales);
+updateSales.setString(2, coffeeName);</pre>
+</p>
+<br/>
+
+<b>References (JDBC)</b><br/>
+<a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html">Oracle Documentation: The Java Tutorials &gt; Prepared Statements</a><br/>
+<b>References (SQL injection)</b><br/>
+<a href="http://projects.webappsec.org/w/page/13246963/SQL%20Injection">WASC-19: SQL Injection</a><br/>
+<a href="https://capec.mitre.org/data/definitions/66.html">CAPEC-66: SQL Injection</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</a><br/>
+<a href="https://www.owasp.org/index.php/Top_10_2013-A1-Injection">OWASP: Top 10 2013-A1-Injection</a><br/>
+<a href="https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet">OWASP: SQL Injection Prevention Cheat Sheet</a><br/>
+<a href="https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet">OWASP: Query Parameterization Cheat Sheet</a><br/>
+</p>
+
+        <h2>
+         <a name="IMPROPER_UNICODE">IMPROPER_UNICODE: Improper handling of Unicode transformations</a>
+      </h2>
+            
+<p>
+Unexpected behavior in unicode transformations can sometimes lead to bugs, some of them affecting software security.
+A code that applies the uppercase transformation to two strings could mistakenly interpret both strings as being equal.
+</p>
+
+<p>
+In the code bellow, the string <code>"ADM\u0131N"</code> would cause the condition to be true.
+When the uppercase transformation is applied, the character `\u0131` will become '\u0049' (I).
+It can be an issue if the developer only one user to be <code>"ADMIN"</code>.<br/>
+<pre>
+if(username.toUpperCase().equals("ADMIN")) {
+  //...
+}
+</pre>
+</p>
+
+<p>
+Similar characters transformations can occur with normalization functions.
+In the code bellow, the string <code>"BAC\u212AUP"</code> would cause the condition to be true.
+When the normalization transformation is applied, the character `\u212A` will become '\u004B' (K).<br/>
+<pre>
+if(Normalizer.normalize(input, Normalizer.Form.NFC).equals("BACKUP")) {
+  //...
+}
+</pre>
+</p>
+
+<p>
+<b>References</b><br/>
+<a href="https://www.gosecure.net/blog/2020/08/04/unicode-for-security-professionals/">Unicode for Security Professionals</a><br/>
+<a href="http://websec.github.io/unicode-security-guide/character-transformations/">Unicode Security Guide: Character Transformations</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/176.html">CWE-176: Improper Handling of Unicode Encoding</a><br/>
+<a href="http://unicode.org/reports/tr36/">Unicode: Unicode Security Considerations</a><br/>
+</p>
+
+            
+        <h2>
+         <a name="SIC_INNER_SHOULD_BE_STATIC_ANON">SIC_INNER_SHOULD_BE_STATIC_ANON: Could be refactored into a named static inner class</a>
+      </h2>
+
+  <p> This class is an inner class, but does not use its embedded reference
+  to the object which created it.&nbsp; This reference makes the instances
+  of the class larger, and may keep the reference to the creator object
+  alive longer than necessary.&nbsp; If possible, the class should be
+  made into a <em>static</em> inner class. Since anonymous inner
+classes cannot be marked as static, doing this will require refactoring
+the inner class so that it is a named inner class.</p>
+
+    <h2>
+         <a name="SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING">SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING: A prepared statement is generated from a nonconstant String</a>
+      </h2>
+
+  <p>The code creates an SQL prepared statement from a nonconstant String.
+If unchecked, tainted data from a user is used in building this String, SQL injection could
+be used to make the prepared statement do something unexpected and undesirable.
+</p>
+<p>See <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</a>.
+</p>
+
+    </body>
+</html>

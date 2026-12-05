@@ -1,0 +1,6 @@
+# ===== MotorCorp: mantenimiento automatico (cron) =====
+# min hora dia mes dia_semana  comando
+0  21 * * *  /bin/bash /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/backup.sh    >> /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/logs/cron.log 2>&1
+30 21 * * 6  /bin/bash /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/vacuum.sh    >> /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/logs/cron.log 2>&1
+45 21 * * 6  /bin/bash /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/bitacora.sh  >> /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/logs/cron.log 2>&1
+0  22 1 * *  /bin/bash /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/restaurar.sh >> /Users/eda/NetBeansProjects/MotorCorp/mantenimiento/logs/cron.log 2>&1

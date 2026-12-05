@@ -29,11 +29,19 @@ public final class Conexion {
                 CONFIG.getProperty("db.password"));
     }
 
+    /**
+     * Carga los datos de conexión. Busca primero un db.properties externo, junto al programa
+     * (así cada computadora del taller indica la dirección del servidor sin tocar el .jar),
+     * y si no lo encuentra usa el de src/main/resources (cuando se ejecuta desde NetBeans).
+     */
     private static Properties cargarConfiguracion() {
         Properties props = new Properties();
-        try (InputStream archivo = Conexion.class.getResourceAsStream("/db.properties")) {
+        java.nio.file.Path externo = java.nio.file.Path.of(System.getProperty("motorcorp.config", "db.properties"));
+        try (InputStream archivo = java.nio.file.Files.isRegularFile(externo)
+                ? java.nio.file.Files.newInputStream(externo)
+                : Conexion.class.getResourceAsStream("/db.properties")) {
             if (archivo == null) {
-                throw new IllegalStateException("No se encontró db.properties en src/main/resources");
+                throw new IllegalStateException("No se encontró db.properties junto al programa ni en src/main/resources");
             }
             props.load(archivo);
         } catch (IOException e) {

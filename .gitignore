@@ -19,3 +19,11 @@ buildNumber.properties
 /nbproject/
 src/main/resources/db.properties
 *.log
+
+# Mantenimiento: copias con datos de clientes y registros locales
+mantenimiento/backups/
+mantenimiento/logs/
+logs/archivo/
+
+# Paquete de instalacion generado
+dist/
